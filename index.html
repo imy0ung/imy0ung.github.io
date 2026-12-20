@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>정진영 | AI Robotics Researcher</title>
+  <meta name="description" content="정진영 — VLM·파운데이션 모델 기반 Embodied AI, 로봇 내비게이션 연구 포트폴리오">
+  <!-- 링크 공유 시 미리보기 (카카오톡·슬랙 등) -->
+  <meta property="og:title" content="정진영 | AI Robotics Researcher">
+  <meta property="og:description" content="VLM 기반 공간 이해로 처음 보는 공간을 탐색하는 로봇을 연구합니다.">
+  <meta property="og:image" content="https://imy0ung.github.io/images/field_spot3_poster.jpg">
+  <meta property="og:url" content="https://imy0ung.github.io/">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">정진영</a>
+    <ul>
+      <li><a href="#field">Field Tests</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======================= 상단 소개 ======================= -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>정진영<span class="en">Jinyoung Jeong</span></h1>
+      <p class="role">AI Robotics Researcher · 세종대학교 AI로봇학과 석사과정</p>
+      <p class="tagline">
+        <em>VLM·파운데이션 모델</em>로 로봇이 처음 보는 공간을 이해하게 만들고,<br>
+        시뮬레이션에서 끝내지 않고 <em>실제 로봇에 올려 현장에서 검증</em>합니다.
+      </p>
+      <dl class="contact">
+        <dt>Birth</dt><dd>2000.03.03</dd>
+        <dt>Contact</dt><dd><a href="mailto:jinyoung0569@naver.com">jinyoung0569@naver.com</a></dd>
+      </dl>
+    </div>
+    <div class="photo">
+      <img src="images/profile.jpg" alt="정진영 프로필 사진">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ======================= About ======================= -->
+  <section id="about">
+    <h2>About</h2>
+    <p class="lead">
+      2027년 2월 세종대학교 AI로봇학과 석사 졸업을 앞둔 로봇 연구자입니다.
+      VLM과 파운데이션 모델을 활용해 로봇이 처음 보는 환경을 이해하고, 언어 지시를 근거로 어디로 갈지 추론하는 embodied 내비게이션을 연구해 왔습니다.
+    </p>
+    <p class="lead">
+      시뮬레이션에서 나온 결과가 실제 로봇에서도 통하는지에 관심이 많습니다.
+      그래서 실제 로봇에 직접 배포하고, 현장 테스트를 반복하며 문제를 찾고 고치는 과정을 연구의 중심에 두었습니다.
+    </p>
+    <p class="lead">
+      현재 2027년 상반기에 입사할 수 있는 <b>로봇 내비게이션·Physical AI 분야 연구직</b>을 찾고 있습니다.
+    </p>
+    <ul class="tags">
+      <li>Embodied AI</li>
+      <li>VLM 기반 공간 추론</li>
+      <li>Object-Goal Navigation</li>
+      <li>On-Device AI · 모델 경량화</li>
+      <li>3D LiDAR Perception</li>
+      <li>ROS2</li>
+    </ul>
+  </section>
+
+  <!-- ======================= Field Tests ======================= -->
+  <section id="field">
+    <h2>Field Tests <small>실제 로봇 구동 영상 · 배속</small></h2>
+    <p class="lead">직접 배포하고 현장에서 테스트한 로봇들입니다.</p>
+    <div class="field-grid three">
+      <div class="field-item">
+        <div class="media"><video data-autoplay muted loop playsinline preload="metadata" poster="images/field_spot3_poster.jpg"><source src="videos/field_spot3.mp4" type="video/mp4"></video></div>
+        <p class="field-cap"><b>Boston Dynamics Spot</b><span class="seq">4족보행</span></p>
+      </div>
+      <div class="field-item">
+        <div class="media"><video data-autoplay muted loop playsinline preload="metadata" poster="images/field_scout1_poster.jpg"><source src="videos/field_scout1.mp4" type="video/mp4"></video></div>
+        <p class="field-cap"><b>AgileX Scout Mini</b><span class="seq">바퀴형</span></p>
+      </div>
+      <div class="field-item">
+        <div class="media"><video data-autoplay muted loop playsinline preload="metadata" poster="images/field_limo_poster.jpg"><source src="videos/field_limo.mp4" type="video/mp4"></video></div>
+        <p class="field-cap"><b>AgileX LIMO</b><span class="seq">바퀴형</span></p>
+      </div>
+    </div>
+
+    <h3 class="subhead">직접 다뤄 본 하드웨어</h3>
+    <ul class="hw">
+      <li>Boston Dynamics Spot<span>4족보행</span></li>
+      <li>AgileX Scout Mini<span>바퀴형</span></li>
+      <li>AgileX LIMO<span>바퀴형</span></li>
+      <li>AgileX Hunter<span>애커먼 조향</span></li>
+      <li>NVIDIA Jetson AGX Orin<span>온보드 연산</span></li>
+      <li>Intel RealSense D435<span>RGB-D</span></li>
+      <li>Intel RealSense L515<span>LiDAR 카메라</span></li>
+      <li>ZED Camera<span>스테레오</span></li>
+      <li>Velodyne VLP-16<span>3D LiDAR</span></li>
+      <li>Livox Avia<span>3D LiDAR</span></li>
+      <li>RPLIDAR S2<span>2D LiDAR</span></li>
+      <li>RPLIDAR A2M8<span>2D LiDAR</span></li>
+      <li>Raspberry Pi · Arduino</li>
+    </ul>
+  </section>
+
+  <!-- ======================= Research ======================= -->
+  <section id="research">
+    <h2>Research <small>대표 연구</small></h2>
+
+    <!-- ---------- 1. BEACON (대표) ---------- -->
+    <article class="project featured">
+      <div class="media" style="background:#000">
+        <video data-autoplay muted loop playsinline preload="metadata" poster="images/beacon_teaser_poster.jpg" style="object-fit:contain">
+          <source src="videos/beacon_teaser.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h3>BEACON: VLM 공간 상식 기반 Zero-Shot 다중 객체 내비게이션</h3>
+        <p class="venue">IEEE Robotics and Automation Letters (RA-L) <span class="badge">재투고 준비 중</span> <span class="badge green">Real Robot</span> · 1저자</p>
+        <p>서비스 로봇이 연속된 요청을 처리하도록, 지도 없이 여러 목표를 순차적으로 찾는 프레임워크입니다.</p>
+        <ul class="points">
+          <li>SigLIP2로 추정한 공간 유형과 대규모 실내 데이터의 공간-객체 사전확률을 <b>베이지안 추론</b>으로 결합해, 목표가 보이지 않아도 탐색 방향 결정</li>
+          <li>탐색 정보를 희소 <b>가치 그래프</b>로 구조화해 목표가 바뀌어도 재연산 없이 재사용, 메모리 <b>165배 절감</b></li>
+          <li>Zero-shot 방법 중 최고 성공률: HM3D <b>63.1%</b> · MP3D <b>54.8%</b> · 다중 객체 <b>56.4%</b></li>
+          <li>Spot·Scout Mini 필드 테스트 (<a href="projects/beacon.html#real">영상</a>), Jetson AGX Orin 온보드 최적화로 판단 주기 <b>4.39 → 9.44 Hz</b> — 같은 플랫폼의 OneMap 대비 약 <b>4.7배</b> (<a href="projects/beacon.html#optim">최적화 과정</a>)</li>
+        </ul>
+        <div class="plinks">
+          <a href="projects/beacon.html">Details</a>
+          <a href="projects/beacon.html#real">Field Test</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 2. 층간 자율주행 로봇 ---------- -->
+    <article class="project">
+      <div class="media" style="background:#000">
+        <video data-autoplay muted loop playsinline preload="metadata" poster="images/elevator_robot_poster.jpg" style="object-fit:contain">
+          <source src="videos/elevator_robot.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h3>엘리베이터로 층을 오가는 실내 배송 로봇</h3>
+        <p class="venue">캡스톤 디자인 (2024) <span class="badge green">Real Robot</span> · 팀 프로젝트, 인지 모듈 담당</p>
+        <ul class="points">
+          <li>앱 주문 → TCP/IP → ROS 토픽으로 이어지는 배송 흐름과 층별 SLAM 지도 자동 전환으로 다층 주행 구현</li>
+          <li>엘리베이터 문 열림 이미지 1,400장과 배경 400장을 직접 수집, 회전 증강으로 3,600장 구축해 YOLOv8m 학습 (mAP50-95 <b>0.995</b>)</li>
+          <li>문 열림 인식 시점에 진입 명령을 내리도록 인지-제어를 연동해, <b>LIMO와 Scout Mini 두 로봇으로 실제 건물에서 층간 이동과 배송 시연</b></li>
+        </ul>
+        <div class="plinks">
+          <a href="videos/elevator_limo_full.mp4" target="_blank">LIMO 층간 이동 (2배속)</a>
+          <a href="videos/elevator_scout_full.mp4" target="_blank">Scout 배송 시연 (2배속)</a>
+          <a href="videos/elevator_system.mp4" target="_blank">지도 전환 화면 (4배속)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 3. 실내 VLN ---------- -->
+    <article class="project">
+      <div class="media" style="background:#000">
+        <video data-autoplay muted loop playsinline preload="metadata" poster="images/vln_robot_poster.jpg">
+          <source src="videos/vln_robot.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h3>자연어 명령 기반 실내 로봇 내비게이션 (VLN)</h3>
+        <p class="venue">창의설계경진대회 <span class="badge blue">교내 3등</span> <span class="badge green">Real Robot</span> · 팀 프로젝트, AI 모듈 전반 담당</p>
+        <ul class="points">
+          <li>RGB-D 포인트 클라우드 대신 2D LiDAR SLAM 지도 위에 객체 인식 결과·좌표만 올리는 경량 구조 설계</li>
+          <li>검출 객체를 공간 단위로 군집화하고 언어 모델로 장소를 판정해 명령문의 목적지로 주행</li>
+          <li>Scout Mini로 실제 실내 환경에서 자연어 명령 주행 검증 — 추가 학습 없이 SPL <b>0.92</b>, 연산량 기존 대비 절반인 <b>187 GFLOPs</b></li>
+        </ul>
+        <div class="plinks">
+          <a href="videos/vln_map.mp4" target="_blank">지도·경로 화면 (2배속)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 4. 경량 ZSON (경량화) ---------- -->
+    <article class="project">
+      <div class="media" style="background:#000">
+        <video data-autoplay muted loop playsinline preload="metadata" poster="images/xai_zson_poster.jpg" style="object-fit:contain">
+          <source src="videos/xai_zson.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <h3>설명 가능한 AI를 활용한 경량 Zero-Shot Object Navigation</h3>
+        <p class="venue">CICS'25 정보 및 제어 학술대회 · 1저자</p>
+        <ul class="points">
+          <li>별도 인코더 없이 CLIP의 기울기 역추적(Grad-ECLIP)만으로 유사도 히트맵을 만들어 의미 지도 구축</li>
+          <li>깊이 경계·거리 기반 불확실성을 칼만 필터로 시간 축적해 지도 신뢰도 확보</li>
+          <li>HM3D 실험에서 GPU 메모리 <b>8.8GB → 3.8GB</b>로 줄이면서 SOTA 수준 탐색 성능 유지 (영상: 왼쪽 로봇 시점, 오른쪽 실시간으로 쌓이는 XAI 유사도 지도)</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ---------- 5. Point-DiNO ---------- -->
+    <article class="project">
+      <div class="media contain">
+        <img src="images/point_dino.jpg" alt="Point-DiNO 로컬 뷰 추출 과정과 BEV 특징 맵 비교">
+      </div>
+      <div>
+        <h3>Point-DiNO: 3D LiDAR 자기지도학습 객체 탐지</h3>
+        <p class="venue">PRESM 2026 · 1저자</p>
+        <ul class="points">
+          <li>DINO의 교사-학생 자기증류를 포인트 클라우드로 확장해 라벨 없이 탐지 백본 학습</li>
+          <li>지면 제거와 밀도 기반 샘플링으로 객체 영역을 우선 학습하는 Object-Centric Local View 제안</li>
+          <li>nuScenes → 라벨 없는 KITTI 전이: k-NN 정확도 <b>74.6% → 83.2%</b>, 3D mAP(Car) <b>67.8% → 97.1%</b></li>
+        </ul>
+        <div class="plinks"><a href="files/poster_point_dino.pdf" target="_blank">Poster</a></div>
+      </div>
+    </article>
+
+    <!-- ---------- 6. 강화학습 주행 ---------- -->
+    <article class="project">
+      <div class="media contain">
+        <img src="images/ppo.jpg" alt="확장된 PPO 시스템 구조도와 학습 성공률 곡선">
+      </div>
+      <div>
+        <h3>확장된 PPO 기반 모바일 로봇 종단간 자율주행</h3>
+        <p class="venue">한국자동차공학회 추계학술대회 2025 · 2저자</p>
+        <ul class="points">
+          <li>전방 LiDAR와 목표 상대 정보만으로 주행 명령을 내는 종단간 정책 설계</li>
+          <li>우선순위 경험 재현, CVaR 손실로 충돌 같은 꼬리 위험 억제, 적응형 커리큘럼 적용</li>
+          <li>Isaac Sim 실내 환경에서 성공률 <b>0.8~0.9</b>로 수렴 (기본 PPO는 수렴 실패)</li>
+        </ul>
+        <div class="plinks"><a href="files/poster_ppo_ksae2025.pdf" target="_blank">Poster</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================= Publications ======================= -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <ul class="pubs">
+      <li>
+        <div class="t">BEACON: Bayesian Exploration via Spatial Commonsense for Zero-Shot Multi-Object Navigation</div>
+        <div class="a"><b>Jinyoung Jeong</b>, Yonggu Kang, Jaehong Lee, Seonghan Kim</div>
+        <div class="v">IEEE Robotics and Automation Letters (RA-L), resubmission in preparation</div>
+      </li>
+      <li>
+        <div class="t">Point-DiNO: Self-Supervised Object Detection via Teacher-Student Distillation on 3D LiDAR Point Clouds</div>
+        <div class="a"><b>Jinyoung Jeong</b>, Youngjae Choi, Seonghan Kim</div>
+        <div class="v">PRESM 2026</div>
+      </li>
+      <li>
+        <div class="t">설명 가능한 AI를 활용한 경량 Zero-Shot Object Navigation</div>
+        <div class="a"><b>정진영</b>, 최영재, 김성한</div>
+        <div class="v">CICS'25 정보 및 제어 학술대회, 2025</div>
+      </li>
+      <li>
+        <div class="t">확장된 PPO 기반 강화학습을 이용한 모바일 로봇의 종단간 자율주행</div>
+        <div class="a">최영재, <b>정진영</b>, 김성한</div>
+        <div class="v">한국자동차공학회 추계학술대회, 2025</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ======================= Experience ======================= -->
+  <section id="experience">
+    <h2>Education</h2>
+    <ul class="rows">
+      <li><span class="when">2025.03 – 2027.02<br>(예정)</span>
+        <span class="what"><b>세종대학교 AI로봇학과 석사</b><span>GPA 4.43 / 4.5 · Embodied AI, 로봇 내비게이션</span></span></li>
+      <li><span class="when">2019.03 – 2025.02</span>
+        <span class="what"><b>세종대학교 지능기전공학부 무인이동체공학전공 학사</b><span>GPA 4.0 / 4.5</span></span></li>
+    </ul>
+
+    <h2 style="margin-top:32px">Projects <small>산학·국가 과제</small></h2>
+    <ul class="rows">
+      <li><span class="when">2026.04 – 2027.02</span>
+        <span class="what"><b>극한 환경 대응 시각-언어-행동(VLA) 기반 지도 없는 자율주행</b>
+        <span>정보통신기획평가원 과제 (진행 중) — 장면 그래프를 질문 조건부 16개 토큰으로 압축하는 VLA 그래프 인코더 개발 (노드 100개 기준 토큰 84% 절감), 멀티모달 토큰 데이터셋 구축</span></span></li>
+      <li><span class="when">2025.07 – 2027.02</span>
+        <span class="what"><b>무인이동체 탐지성능 향상을 위한 3차원센서 융복합기술 개발</b>
+        <span>과학기술정보통신부 · 한국항공우주연구원 협력 — Livox Avia 탑재 무인이동체의 3D LiDAR 탐지·추적 고도화와 TensorRT 추론 최적화. sparse conv 구간만 PyTorch로 두는 하이브리드 엔진 · FP16 정밀도 분리 · GPU NMS로 추론 15.1 → 7.95 ms (1.89배), 트랙 재연결 로직으로 차량 ID 스위칭 204회 → 32회</span></span></li>
+      <li><span class="when">2024.09 – 2025.09</span>
+        <span class="what"><b>2-Stage 기계학습 기반 자동차 테일게이트 변형량 예측 및 설계</b>
+        <span>현대자동차 민간과제 — 디자인 단계 데이터만으로 변형량 예측, RMSE 0.03 이내 · OK/NG 정확도 98% 이상, Streamlit UI 제공</span></span></li>
+    </ul>
+
+    <h2 style="margin-top:32px">Awards</h2>
+    <ul class="rows">
+      <li><span class="when">2024.12</span>
+        <span class="what"><b>창의설계경진대회 교내 3등</b><span>자연어 명령 기반 실내 로봇 내비게이션</span></span></li>
+      <li><span class="when">2023.12</span>
+        <span class="what"><b>MATLAB과 함께하는 세종 AI 챌린지 교내 2등</b><span>IMU 신호를 웨이블릿 변환 이미지로 바꿔 ResNet 전이학습, 분류 정확도 78.9% (개인 참가)</span></span></li>
+      <li><span class="when">2024.02</span>
+        <span class="what"><b>교내 성적 장학금</b><span>학과 3등</span></span></li>
+    </ul>
+  </section>
+
+  <!-- ======================= Skills ======================= -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, C++, MATLAB</dd>
+      <dt>AI / ML</dt><dd>PyTorch, VLM (SigLIP2, CLIP), VLA, Vision Model (Detic, MobileSAM, YOLO), 강화학습 (PPO)</dd>
+      <dt>Optimization</dt><dd>TensorRT (FP16·FP32 엔진, 하이브리드 엔진), ONNX, Quantization (PTQ, Explicit INT8 Q/DQ), Pruning (2:4), 배치화, 프로파일링, Jetson AGX Orin 온보드 최적화</dd>
+      <dt>Robotics</dt><dd>ROS2, SLAM 연동, Habitat, Isaac Sim, Boston Dynamics Spot, AgileX Scout Mini · LIMO</dd>
+      <dt>ETC</dt><dd>OPIc IM2 · 병역 필</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jinyoung Jeong · Last updated 2026.12</div>
+</footer>
+
+</body>
+</html>

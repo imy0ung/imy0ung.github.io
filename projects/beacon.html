@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEACON | 정진영</title>
+  <meta name="description" content="BEACON: Bayesian Exploration via Spatial Commonsense for Zero-Shot Multi-Object Navigation">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../main.js" defer></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">정진영</a>
+    <ul>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#real">Real Robot</a></li>
+      <li><a href="#optim">Optimization</a></li>
+      <li><a href="#role">My Role</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="paper-head">
+  <div class="wrap">
+    <a class="back" href="../index.html">← 메인으로</a>
+    <h1>BEACON
+      <span>Bayesian Exploration via Spatial Commonsense<br>for Zero-Shot Multi-Object Navigation</span>
+    </h1>
+    <p class="authors"><b>Jinyoung Jeong</b> (1저자), Yonggu Kang, Jaehong Lee, Seonghan Kim</p>
+    <p class="venue">IEEE Robotics and Automation Letters (RA-L) <span class="badge">재투고 준비 중</span></p>
+    <div class="links">
+      <a class="primary" href="#real">Field Test</a>
+      <a href="#optim">On-Device Optimization</a>
+      <a href="#results">Results</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 대표 영상: 실제 필드 테스트 (Spot, 5배속) -->
+  <div class="field-item">
+    <div class="media">
+      <video data-autoplay controls muted loop playsinline preload="metadata" poster="../images/field_spot3_poster.jpg">
+        <source src="../videos/field_spot3.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">실제 필드 테스트 · Boston Dynamics Spot이 처음 보는 집에서 "chair → toilet"을 순서대로 찾는 장면 (5배속)</p>
+  </div>
+
+  <p class="tldr">
+    <b>한 줄 요약</b> — 시각-언어 모델(SigLIP2)이 해석한 공간 의미를 공간 상식 사전확률과 베이지안 추론으로 결합해,
+    <b>목표가 보이지 않아도 어디를 탐색할지 판단</b>하고, 탐색 정보를 그래프 메모리로 재사용해 여러 목표를 순차적으로 찾습니다.
+  </p>
+
+  <!-- ======================= Problem ======================= -->
+  <section style="border-top:0; padding-top:40px">
+    <h2>Problem</h2>
+    <p class="lead">연속된 요청을 처리하는 서비스 로봇은 사전 지도 없이 여러 목표를 차례로 찾아야 합니다. 기존 파운데이션 모델 기반 탐색에는 세 가지 한계가 있었습니다.</p>
+    <div class="grid-3">
+      <div class="card"><span class="num">01</span><h4>방향 상실</h4><p>프런티어는 미관측 영역의 경계라 목표가 거의 보이지 않아, 단일 시점 유사도만으로는 탐색 방향을 정하기 어렵습니다.</p></div>
+      <div class="card"><span class="num">02</span><h4>정보 재사용 불가</h4><p>특정 명령에 대한 일회성 유사도라, 이전 목표를 찾으며 얻은 정보를 다음 목표에 쓰지 못합니다.</p></div>
+      <div class="card"><span class="num">03</span><h4>오탐 누적</h4><p>검출기 오탐이 메모리에 쌓여 이후 목표 탐색까지 오염시킵니다.</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= Method ======================= -->
+  <section id="method">
+    <h2>Method</h2>
+    <div class="media contain" style="aspect-ratio:auto">
+      <img src="../images/beacon_overview.jpg" alt="BEACON 전체 구조도">
+    </div>
+    <p class="caption">BEACON 전체 구조. 공간 상식 사전확률과 SigLIP2 관측 증거를 결합해 미관측 영역의 목표 존재 확률을 추정하고, 가치 그래프로 순차 탐색합니다.</p>
+
+    <div class="grid-3" style="margin-top:22px">
+      <div class="card"><span class="num">01 · Bayesian Commonsense</span><h4>보이지 않는 곳을 추론</h4>
+        <p>공간 유형을 잠재변수로 두고, 3개 실내 데이터셋(약 40만 인스턴스)으로 만든 공간-객체 사전확률 P(o|R)과 SigLIP2의 공간 유형 확률 P(R|f)를 결합합니다. 사전확률에 없는 객체는 임베딩 유사도 기반 계층적 전이로 일반화합니다.</p></div>
+      <div class="card"><span class="num">02 · Value Graph</span><h4>희소 그래프 메모리</h4>
+        <p>고차원 시각 특징 대신 자세·물체·프런티어를 노드로 저장합니다. 프런티어 노드에는 저차원 공간 확률만 두어, 새 목표가 와도 특징 재연산 없이 탐색 방향을 다시 계산합니다.</p></div>
+      <div class="card"><span class="num">03 · False Detection Suppression</span><h4>오탐 차단</h4>
+        <p>마할라노비스 게이팅으로 노드를 연관하고 칼만 필터로 위치를 갱신합니다. 의미 교차검증과 다중 관측 라벨 투표를 통과한 노드만 목표 후보로 남깁니다.</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= Results ======================= -->
+  <section id="results">
+    <h2>Results</h2>
+    <p class="lead">Habitat 시뮬레이터에서 총 4,195개 에피소드(HM3D 2,000 · MP3D 2,195)와 다중 객체 벤치마크로 평가했습니다.</p>
+
+    <div class="tbl-title">단일 객체 내비게이션 (Zero-shot 방법 비교)</div>
+    <div class="tbl-wrap">
+      <table class="res">
+        <thead><tr><th>Method</th><th>HM3D SR</th><th>HM3D SPL</th><th>MP3D SR</th><th>MP3D SPL</th></tr></thead>
+        <tbody>
+          <tr><td>ESC</td><td>39.2</td><td>22.3</td><td>28.7</td><td>14.2</td></tr>
+          <tr><td>VLFM</td><td>52.5</td><td>30.4</td><td>36.4</td><td>17.5</td></tr>
+          <tr><td>SG-Nav</td><td>54.0</td><td>24.9</td><td>40.2</td><td>16.0</td></tr>
+          <tr><td>OneMap</td><td>55.8</td><td>37.4</td><td>–</td><td>–</td></tr>
+          <tr><td>ApexNav</td><td>59.6</td><td>33.0</td><td>39.2</td><td>17.8</td></tr>
+          <tr class="ours"><td>BEACON (Ours)</td><td class="best">63.1</td><td>33.8</td><td class="best">54.8</td><td class="best">31.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-title">다중 객체 내비게이션 (HM3D, 목표 3개 순차 탐색)</div>
+    <div class="tbl-wrap">
+      <table class="res">
+        <thead><tr><th>Method</th><th>SR</th><th>SPL</th><th>PR</th><th>PPL</th></tr></thead>
+        <tbody>
+          <tr><td>VLFM</td><td>44.9</td><td>19.9</td><td>57.3</td><td>24.8</td></tr>
+          <tr><td>OneMap</td><td>54.2</td><td>27.7</td><td>65.5</td><td>32.6</td></tr>
+          <tr class="ours"><td>BEACON (Ours)</td><td class="best">56.4</td><td class="best">28.2</td><td class="best">68.1</td><td>32.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:26px">
+      <div class="card">
+        <h4>메모리 165배 절감</h4>
+        <p style="margin-bottom:12px">50m × 50m 지도 기준</p>
+        <div class="bars">
+          <div class="bar"><span>OneMap</span><div class="track"><div class="fill gray" style="width:100%"></div></div><span class="val">~700MB</span></div>
+          <div class="bar"><span>BEACON</span><div class="track"><div class="fill" style="width:0.6%;min-width:4px"></div></div><span class="val">~4MB</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>목표가 늘수록 효율 상승</h4>
+        <p style="margin-bottom:12px">순차 탐색 단계별 평균 SPL (그래프 재사용 효과)</p>
+        <div class="bars">
+          <div class="bar"><span>1번째 목표</span><div class="track"><div class="fill" style="width:57.8%"></div></div><span class="val">28.9%</span></div>
+          <div class="bar"><span>2번째 목표</span><div class="track"><div class="fill" style="width:91.5%"></div></div><span class="val">45.8%</span></div>
+          <div class="bar"><span>3번째 목표</span><div class="track"><div class="fill" style="width:94.4%"></div></div><span class="val">47.2%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tbl-title">절제 실험 (HM3D) — 무엇이 성능을 만드는가</div>
+    <div class="tbl-wrap">
+      <table class="res">
+        <thead><tr><th>Variant</th><th>SR ↑</th><th>SPL ↑</th><th>오탐 종료 ↓</th><th>예산 소진 ↓</th></tr></thead>
+        <tbody>
+          <tr><td>베이지안 점수 제거 (단순 유사도)</td><td>21.5</td><td>15.7</td><td>7.7</td><td>68.6</td></tr>
+          <tr><td>객체 노드 가지치기 제거</td><td>53.1</td><td>30.8</td><td>27.2</td><td>8.2</td></tr>
+          <tr><td>거리 제약 제거</td><td>62.5</td><td>32.6</td><td>13.9</td><td>12.5</td></tr>
+          <tr class="ours"><td>BEACON (Full)</td><td>63.1</td><td>33.8</td><td>13.2</td><td>11.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption" style="text-align:left">베이지안 추론을 단순 유사도로 바꾸면 성공률이 63.1% → 21.5%로 급락해, 공간 확률 추론이 성능의 핵심임을 확인했습니다. 노드 등록 규칙은 오탐을 절반으로 줄여 성공률을 10%p 높였습니다.</p>
+  </section>
+
+  <!-- ======================= Real Robot ======================= -->
+  <section id="real">
+    <h2>Real-World Deployment <small>필드 테스트 · 5배속</small></h2>
+    <p class="lead">센서와 구동 방식이 다른 두 플랫폼에 동일 코드를 올려, Jetson AGX Orin 한 대에서 검출·분할·VLM·판단·제어를 모두 온보드로 구동했습니다. 모든 시퀀스에서 목표를 끝까지 찾았습니다.</p>
+    <div class="field-grid">
+      <div class="field-item">
+        <div class="media"><video data-autoplay muted loop playsinline preload="metadata" poster="../images/field_spot1_poster.jpg"><source src="../videos/field_spot1.mp4" type="video/mp4"></video></div>
+        <p class="field-cap"><b>Spot</b><span class="seq">trash can → bed → bathtub</span><span class="ok">3/3 성공</span></p>
+      </div>
+      <div class="field-item">
+        <div class="media"><video data-autoplay muted loop playsinline preload="metadata" poster="../images/field_spot2_poster.jpg"><source src="../videos/field_spot2.mp4" type="video/mp4"></video></div>
+        <p class="field-cap"><b>Spot</b><span class="seq">chair → trash can → bed</span><span class="ok">3/3 성공</span></p>
+      </div>
+      <div class="field-item">
+        <div class="media"><video data-autoplay muted loop playsinline preload="metadata" poster="../images/field_scout1_poster.jpg"><source src="../videos/field_scout1.mp4" type="video/mp4"></video></div>
+        <p class="field-cap"><b>Scout Mini</b><span class="seq">chair → TV → bed</span><span class="ok">3/3 성공</span></p>
+      </div>
+      <div class="field-item">
+        <div class="card" style="height:100%">
+          <h4>실험 구성</h4>
+          <p>· 연산: NVIDIA Jetson AGX Orin (온보드)<br>
+             · 카메라: Intel RealSense D435 (RGB-D)<br>
+             · Spot 오도메트리: Velodyne VLP-16<br>
+             · Scout Mini 오도메트리: RPLIDAR S2<br>
+             · ROS2에서 인지·판단 계층과 SLAM 계층 분리<br>
+             · 사전 지도 없이 주행하며 실시간 지도 작성</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subhead">시뮬레이션에서는 없던 문제들</h3>
+    <div class="grid-2">
+      <div class="card"><h4>Scout Mini · 회전할 때마다 지도가 뒤틀림</h4>
+        <p>휠 오도메트리 오차가 회전 시 누적돼 SLAM 지도가 무너졌습니다.</p>
+        <span class="fix">원인을 오도메트리 신뢰도와 스캔 정합 두 축으로 나눠, loop closure 조건을 조정하고 주행 중 스캔 왜곡을 보정</span></div>
+      <div class="card"><h4>Spot · 없는 장애물이 길을 막음</h4>
+        <p>보행 중 몸체 흔들림이 포인트 클라우드를 왜곡해, 통과 가능한 좁은 통로에 고스트 장애물이 생겼습니다.</p>
+        <span class="fix">셀마다 관측을 EMA로 누적하는 신뢰도 지도를 도입해 일시적 관측이 시간이 지나면 소거되도록 처리</span></div>
+      <div class="card"><h4>판단 주기 약 1Hz</h4>
+        <p>모든 모듈이 매 프레임 같은 주기로 도는 구조가 병목이었습니다. 이후 모델·파이프라인 최적화로 9.44 Hz까지 올렸습니다 (<a href="#optim">아래</a>).</p>
+        <span class="fix">관측 가치가 로그 형태로 포화된다는 점에 근거해 인식 모듈만 3프레임 주기로 분리, SigLIP2 배치 입력, 경로 탐색 C++ 이전 · 제어는 25Hz 독립 구동</span></div>
+      <div class="card"><h4>플랫폼이 바뀌어도 같은 코드</h4>
+        <p>센서·구동 방식이 다른 로봇마다 코드를 새로 짜지 않도록 설계했습니다.</p>
+        <span class="fix">RGB-D와 점유 지도만 인터페이스로 두고 하위 SLAM 계층만 플랫폼별로 교체</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= On-Device Optimization ======================= -->
+  <section id="optim">
+    <h2>On-Device Optimization <small>Jetson AGX Orin 64GB</small></h2>
+    <p class="lead">탐색 성능을 좌우하는 모델 정확도는 유지한 채, 단계별로 측정하며 병목을 찾아 판단 주기를 끌어올렸습니다. 아래 수치는 객체가 가장 많은 최악 장면 기준입니다.</p>
+
+    <div class="grid-3">
+      <div class="card"><span class="num">판단 주기</span><h4 style="font-size:24px">4.39 → 9.44 Hz</h4><p>평균 228.0 → 105.9 ms (−54%) · p95 519 → 276 ms</p></div>
+      <div class="card"><span class="num">같은 플랫폼 비교</span><h4 style="font-size:24px">약 4.7배</h4><p>Spot + Jetson AGX Orin에서 OneMap(ICRA 2025) 2.0 Hz 대비</p></div>
+      <div class="card"><span class="num">정확도 동등성</span><h4 style="font-size:24px">원본과 동일</h4><p>마스크 IoU 0.9995 · 경로 1,500건 동일 · EDT 300건 비트 단위 동일</p></div>
+    </div>
+
+    <div class="tbl-title">단계별 결과</div>
+    <div class="tbl-wrap">
+      <table class="res">
+        <thead><tr><th>단계</th><th style="text-align:left">핵심 변경</th><th>평균 (ms)</th><th>p95 (ms)</th><th>Hz</th></tr></thead>
+        <tbody>
+          <tr><td>시작점</td><td style="text-align:left">실행 구조 재설계 후 (인지·제어 주기 분리, 제어 25 Hz 독립)</td><td>228.0</td><td>519.2</td><td>4.39</td></tr>
+          <tr><td>① 모델</td><td style="text-align:left">SigLIP2 TensorRT FP16 · MobileSAM 인코더 TensorRT FP32</td><td>203.4</td><td>448.9</td><td>4.92</td></tr>
+          <tr><td>② 파이프라인</td><td style="text-align:left">SAM 디코더 배치화 · 시각화 기록 주기 축소</td><td>134.9</td><td>310.2</td><td>7.41</td></tr>
+          <tr class="ours"><td>③ 경로 계획</td><td style="text-align:left">도달 가능성 사전 검사 · 유클리드 거리변환(EDT)</td><td>105.9</td><td>276.3</td><td class="best">9.44</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">적용한 기법</h3>
+    <div class="grid-2">
+      <div class="card"><h4>SigLIP2 · TensorRT FP16</h4>
+        <p>autocast FP16으로 정확도 유지를 먼저 확인한 뒤 엔진화. 같은 FP16에서도 레이어 융합으로 메모리 왕복이 줄어 추가 가속.</p>
+        <span class="fix">이미지당 6.11 → 3.90 ms · 방 분류 결과 변화 없음</span></div>
+      <div class="card"><h4>MobileSAM 인코더 · TensorRT FP32</h4>
+        <p>FP16 엔진은 출력이 붕괴해 원인을 추적한 뒤 정밀도는 유지하고 엔진 최적화만 적용. 인코더·디코더를 분리 측정해 디코더는 FP16이 오히려 느려지는 것도 확인.</p>
+        <span class="fix">54.0 → 35.3 ms (1.5배) · 마스크 IoU 0.99949</span></div>
+      <div class="card"><h4>SAM 디코더 배치화</h4>
+        <p>박스마다 순차 호출하던 디코더를 한 배치로 묶어 호출·전달·동기화 비용을 N번에서 1번으로. 실패 시 순차 방식으로 자동 전환.</p>
+        <span class="fix">박스당 13.2 → 5.8 ms · 전후 마스크 소수 6자리까지 동일</span></div>
+      <div class="card"><h4>경로 계획 재계산 제거</h4>
+        <p>도달 불가능한 목표는 A* 전에 사전 검사로 걸러내고, 장애물 거리 비용은 EDT로 한 번에 계산해 A*는 조회만 하도록 변경.</p>
+        <span class="fix">경로 1회 약 200 → 7.22 ms · 도달 불가 시 418.7 → 0.26 ms</span></div>
+    </div>
+
+    <h3 class="subhead">시도했지만 채택하지 않은 것</h3>
+    <div class="grid-3">
+      <div class="card"><h4>2:4 Pruning</h4><p>빌드 로그상 희소 연산 대상 레이어 0개, 미세조정 없이는 코사인 유사도 0.511로 정확도 손실이 커서 제외.</p></div>
+      <div class="card"><h4>INT8 PTQ (implicit)</h4><p>엔진 크기·속도가 FP16과 같아 빌드 로그를 확인하니 MatMul이 FP16으로 실행되고 있었음.</p></div>
+      <div class="card"><h4>Explicit INT8 (Q/DQ)</h4><p>INT8 레이어 0 → 39개, 엔진 크기 −45%까지 확인. 다만 GELU 출력 outlier로 정확도·속도 기준을 동시에 넘는 구성이 없어 FP16 유지.</p></div>
+    </div>
+    <p class="caption" style="text-align:left">감소분의 약 80%는 모델 자체가 아니라 모델을 부르는 방식과 파이프라인 구조를 고친 데서 나왔습니다. 남은 과제는 인지·판단 프로세스 분리로 꼬리 지연을 줄이는 것과 QAT 기반 INT8입니다.</p>
+  </section>
+
+  <!-- ======================= My Role ======================= -->
+  <section id="role">
+    <h2>My Role</h2>
+    <!-- TODO: 실제 기여 범위에 맞게 수정 -->
+    <ul class="role-list">
+      <li>문제 정의와 전체 프레임워크 설계 (베이지안 탐색 · 가치 그래프 · 오탐 억제)</li>
+      <li>3개 실내 데이터셋 통합 및 공간-객체 사전확률 구축</li>
+      <li>Habitat 기반 실험 파이프라인 구축과 4,195개 에피소드 평가·절제 실험</li>
+      <li>Spot·Scout Mini 필드 테스트와 현장 문제 해결 (SLAM 안정화, 신뢰도 지도)</li>
+      <li>Jetson AGX Orin 온보드 최적화: 프로파일링, TensorRT 엔진화, 배치화, 경로 계획 개선으로 판단 주기 4.39 → 9.44 Hz</li>
+      <li>논문 집필 (1저자)</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><a href="../index.html">← 메인으로</a> · © 2026 Jinyoung Jeong</div>
+</footer>
+
+</body>
+</html>
